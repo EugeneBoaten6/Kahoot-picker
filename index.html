@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eugene Awesome Kahoot Picker</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            background-color: #111827;
+            color: #F3F4F6;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #38BDF8;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        #result {
+            font-size: 38px;
+            margin-top: 40px;
+            font-weight: bold;
+            color: #FBBF24;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 22px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background-color: #10B981;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #0A9F6D;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to Eugene Awesome Kahoot Picker!</h1>
+
+    <p>This Kahoot Picker is for when we are doing a Kahoot — or in my saying,
+    <strong>Genehoot!</strong> It randomly picks a game mode for us to play!</p>
+
+    <p><strong>Game modes included:</strong><br>
+        🎨 Color Kingdom<br>
+        🏗️ Tallest Tower<br>
+        🤖 ROBOT RUN!!!
+    </p>
+
+    <button onclick="pick()">Pick a Random Game Mode!</button>
+
+    <div id="result"></div>
+
+    <script>
+        const modes = [
+            "🎨 Color Kingdom",
+            "🏗️ Tallest Tower",
+            "🤖 ROBOT RUN!!!"
+        ];
+
+        function pick() {
+            let display = document.getElementById("result");
+
+            let spinCount = 20; 
+            let spinSpeed = 60;
+
+            let interval = setInterval(() => {
+                let random = modes[Math.floor(Math.random() * modes.length)];
+                display.innerHTML = random;
+                spinCount--;
+
+                if (spinCount <= 0) {
+                    clearInterval(interval);
+
+                    let final = modes[Math.floor(Math.random() * modes.length)];
+                    display.innerHTML = "🎉 FINAL PICK: " + final + " 🎉";
+                }
+            }, spinSpeed);
+        }
+    </script>
+
+</body>
+</html>
